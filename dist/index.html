@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChimichangApp</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e5484d'/><path d='M9 20c3-8 11-8 14 0' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>ChimichangApp</h1>
+        <p class="muted">Background tasks console · v0.0.1</p>
+      </div>
+    </div>
+    <nav class="toplinks">
+      <span id="health" class="pill pill-wait" title="API status">checking…</span>
+      <a href="/docs" class="btn btn-ghost">API docs</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!-- Send notification -->
+    <section class="card card-wide" aria-labelledby="notify-title">
+      <div class="card-head">
+        <h2 id="notify-title">Send a notification</h2>
+        <span class="tag">POST /send-notification/{email}</span>
+      </div>
+      <p class="muted">The request returns right away. Writing the notification and the query log happens in a background task after the response is sent.</p>
+
+      <form id="notify-form" class="form" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" name="email" placeholder="someone@example.com" required autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Query <em class="muted">(optional, logged as <code>q</code>)</em></span>
+          <input id="query" type="text" name="q" placeholder="e.g. katana">
+        </label>
+        <button class="btn btn-primary" type="submit" id="notify-btn">
+          <span class="btn-label">Send</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div id="notify-result" class="result" hidden></div>
+    </section>
+
+    <!-- Items -->
+    <section class="card" aria-labelledby="items-title">
+      <div class="card-head">
+        <h2 id="items-title">Items</h2>
+        <button class="btn btn-ghost btn-sm" data-reload="items">Refresh</button>
+      </div>
+      <span class="tag">GET /items/</span>
+      <ul id="items-list" class="list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+    </section>
+
+    <!-- Users -->
+    <section class="card" aria-labelledby="users-title">
+      <div class="card-head">
+        <h2 id="users-title">Users</h2>
+        <button class="btn btn-ghost btn-sm" data-reload="users">Refresh</button>
+      </div>
+      <span class="tag">GET /users/</span>
+      <ul id="users-list" class="list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+    </section>
+
+    <!-- Activity -->
+    <section class="card card-wide" aria-labelledby="activity-title">
+      <div class="card-head">
+        <h2 id="activity-title">Activity</h2>
+        <button class="btn btn-ghost btn-sm" id="clear-activity">Clear</button>
+      </div>
+      <p class="muted">Requests made from this page, newest first.</p>
+      <ol id="activity" class="activity">
+        <li class="empty muted">Nothing yet.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    Served by FastAPI <code>app.frontend("/", directory="dist")</code>
+  </footer>
+
+  <script src="/assets/app.js" type="module"></script>
+</body>
+</html>

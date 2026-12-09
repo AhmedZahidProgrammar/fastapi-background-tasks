@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · ChimichangApp</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="notfound">
+  <main class="card nf-card">
+    <span class="logo logo-lg" aria-hidden="true"></span>
+    <p class="nf-code">404</p>
+    <h1>This page isn't on the menu</h1>
+    <p class="muted">There's nothing at <code id="nf-path"></code>.</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/">Back to the console</a>
+      <a class="btn btn-ghost" href="/docs">API docs</a>
+    </div>
+  </main>
+  <script>document.getElementById("nf-path").textContent = location.pathname;</script>
+</body>
+</html>
